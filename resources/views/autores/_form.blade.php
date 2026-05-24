@@ -1,7 +1,7 @@
 @csrf
 
 <x-form-input 
-    label="Nombre del Autor"
+    label="{{ __('tables.autor_full_name') }}"
     name="nombre"
     type="text"
     value="{{ $autor->nombre ?? '' }}"
@@ -9,14 +9,14 @@
 />
 
 <x-form-textarea 
-    label="Biografía"
+    label="{{ __('tables.biografia') }}"
     name="biografia"
     rows="5"
     value="{{ $autor->biografia ?? '' }}"
-    placeholder="Escribe la biografía del autor"
+    placeholder="{{ __('forms.books_by_author') }}"
 />
 
 <x-form-actions 
-    submitText="{{ $buttonText ?? 'Guardar' }}"
+    submitText="{{ $buttonText ?? __('forms.save') }}"
     cancelRoute="{{ route('autores.index') }}"
 />

@@ -81,4 +81,7 @@ return [
     'confirm_delete_libro' => '¿Borrar libro?',
     'confirm_delete_categoria' => '¿Borrar categoría?',
     'confirm_delete_carrera' => '¿Borrar carrera?',
+    
+    // Show pages
+    'total_books' => 'Total de Libros',
 ];

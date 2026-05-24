@@ -1,7 +1,7 @@
 @csrf
 
 <x-form-input 
-    label="Título"
+    label="{{ __('tables.titulo') }}"
     name="titulo"
     type="text"
     value="{{ $libro->titulo ?? '' }}"
@@ -9,7 +9,7 @@
 />
 
 <x-form-input 
-    label="ISBN"
+    label="{{ __('tables.isbn') }}"
     name="isbn"
     type="text"
     value="{{ $libro->isbn ?? '' }}"
@@ -17,7 +17,7 @@
 />
 
 <x-form-input 
-    label="Año de Publicación"
+    label="{{ __('tables.anio_publicacion') }}"
     name="anio_publicacion"
     type="number"
     value="{{ $libro->anio_publicacion ?? date('Y') }}"
@@ -25,16 +25,16 @@
 />
 
 <x-form-select 
-    label="Categoría"
+    label="{{ __('tables.categoria') }}"
     name="categoria_id"
     :options="$categorias->pluck('nombre', 'id')"
     selected="{{ $libro->categoria_id ?? '' }}"
     required
-    placeholder="Selecciona una categoría"
+    placeholder="{{ __('forms.select_category') }}"
 />
 
 <x-form-select-multiple 
-    label="Autores (selecciona uno o más)"
+    label="{{ __('tables.autores_list') }}"
     name="autores"
     :options="$autores->pluck('nombre', 'id')"
     :selected="isset($libro) ? $libro->autores->pluck('id')->toArray() : []"
@@ -42,20 +42,20 @@
 />
 
 <x-form-textarea 
-    label="Resumen"
+    label="{{ __('tables.resumen') }}"
     name="resumen"
     rows="4"
     value="{{ $libro->resumen ?? '' }}"
-    placeholder="Escribe un resumen del libro"
+    placeholder="{{ __('forms.book_summary') }}"
 />
 
 <x-form-file 
-    label="Portada del Libro"
+    label="{{ __('tables.portada') }}"
     name="portada"
     accept="image/*"
     preview="{{ $libro->portada ?? null }}"
     previewClass="w-20 h-32 object-cover rounded shadow"
-    help="Formatos: JPG, PNG, GIF. Se guardará en el sistema de archivos"
+    help="{{ __('forms.image_formats') }}"
 />
 
 <x-form-actions 
