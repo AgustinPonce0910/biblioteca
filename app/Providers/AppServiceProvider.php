@@ -24,14 +24,17 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useTailwind();
         
-        // Establecer el locale basado en: query param > session > cookie > default
+        // Establecer el locale basado en: query param > cookie > session > default
         $locale = request()->query('lang') 
+                  ?? request()->cookie('locale')
                   ?? session('locale') 
-                  ?? request()->cookie('locale', config('app.locale'));
+                  ?? config('app.locale');
         
         if (in_array($locale, ['es', 'en'], true)) {
-            \Illuminate\Support\Facades\App::setLocale($locale);
+            App::setLocale($locale);
             session(['locale' => $locale]);
+            // Set cookie to persist language across tabs (expires in 1 year)
+            cookie()->queue(cookie('locale', $locale, 525600));
         }
     }
 }

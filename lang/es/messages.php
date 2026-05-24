@@ -28,4 +28,13 @@ return [
     'search' => 'Buscar',
     'filter' => 'Filtrar',
     'export' => 'Exportar',
+    
+    // Welcome page
+    'catalog_management' => 'Gestión de catálogo',
+    'delivery_control' => 'Control de entregas',
+    'student_registry' => 'Padrón de estudiantes',
+    'database' => 'Base de datos',
+    'genres_types' => 'Géneros y tipos',
+    'manage_careers' => 'Administrar carreras',
+    'enter' => 'Entrar',
 ];

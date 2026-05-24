@@ -7,6 +7,8 @@
             'es' => 'Español',
             'en' => 'English'
         ];
+        $currentUrl = url()->current();
+        $queryParams = request()->except('lang');
     @endphp
     <div class="flex gap-1">
         @foreach($locales as $code => $name)
@@ -15,7 +17,11 @@
                     {{ $name }}
                 </span>
             @else
-                <a href="?lang={{ $code }}" class="px-3 py-1 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs rounded-full transition">
+                @php
+                    $newParams = array_merge($queryParams, ['lang' => $code]);
+                    $newUrl = $currentUrl . '?' . http_build_query($newParams);
+                @endphp
+                <a href="{{ $newUrl }}" class="px-3 py-1 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs rounded-full transition">
                     {{ $name }}
                 </a>
             @endif
