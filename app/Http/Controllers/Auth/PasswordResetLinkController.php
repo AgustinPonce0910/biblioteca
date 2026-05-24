@@ -11,8 +11,7 @@ use Illuminate\View\View;
 
 class PasswordResetLinkController extends Controller
 {
-    /**
-     * Display the password reset link request view.
+    /** Display the password reset link request view.
      */
     public function create(): View
     {
