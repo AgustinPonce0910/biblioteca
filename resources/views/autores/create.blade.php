@@ -1,0 +1,14 @@
+<x-app-layout>
+    <div class="max-w-2xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-white">Nuevo Autor</h1>
+            <p class="text-gray-400 mt-2">Agrega un nuevo autor a la biblioteca</p>
+        </div>
+
+        <div class="bg-gray-800 shadow-xl rounded-lg border border-gray-700 p-8">
+            <form action="{{ route('autores.store') }}" method="POST">
+                @include('autores._form', ['buttonText' => 'Crear Autor'])
+            </form>
+        </div>
+    </div>
+</x-app-layout>
